@@ -1,0 +1,11 @@
+---
+applications:
+  - name: plan-recommender
+    memory: 2G
+    disk_quota: 2G
+    instances: 1
+    path: target/plan-recommender.jar
+    buildpacks:
+      - java_buildpack_offline
+    env:
+      JBP_CONFIG_OPEN_JDK_JRE: '{ jre: { version: 17.+ } }'
