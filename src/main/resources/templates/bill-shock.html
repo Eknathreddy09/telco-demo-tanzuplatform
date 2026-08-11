@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Eknath Demo - Bill Shock Alerts</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="bs-header">
+    <div class="brand">
+        <svg class="tanzu-logo" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="16" cy="16" r="16" fill="#ffffff"/>
+            <path d="M16 6 L24 11 V21 L16 26 L8 21 V11 Z" fill="none" stroke="#0091DA" stroke-width="2"/>
+            <circle cx="16" cy="16" r="5" fill="#0091DA"/>
+        </svg>
+        <span class="brand-name">Tanzu</span>
+    </div>
+    <h1><span class="bs-header-icon" aria-hidden="true">⚡</span> Proactive Bill Shock Alerts</h1>
+    <p class="subtitle">Bulk-screen existing customers for usage spikes and get an AI-generated savings pitch &mdash; running on Tanzu Platform</p>
+    <nav class="nav"><a th:href="@{/}">&larr; Back to plan recommender</a></nav>
+</header>
+
+<main>
+    <section class="card upload-card">
+        <h2>Screen your customer base</h2>
+        <p class="upload-lead">
+            Upload a usage export and we'll flag anyone running hot this month, then draft an
+            AI-generated savings pitch for them automatically.
+        </p>
+
+        <form th:action="@{/bill-shock/analyze}" method="post" enctype="multipart/form-data" id="uploadForm">
+            <label class="dropzone" id="dropzone">
+                <input type="file" id="file" name="file" accept=".csv" required>
+                <span class="dropzone-icon" aria-hidden="true">&#8593;</span>
+                <span class="dropzone-title">Drag &amp; drop your CSV here</span>
+                <span class="dropzone-sub">or click to browse &middot; <span id="dropzoneFileName">no file selected</span></span>
+            </label>
+
+            <button type="submit" id="uploadSubmit">Screen for bill shock</button>
+            <div class="upload-status" id="uploadStatus">
+                <span class="spinner"></span>
+                <span id="uploadStatusText">Screening customers via GenAI&hellip;</span>
+            </div>
+        </form>
+
+        <div class="sample-chips">
+            <span class="sample-chips-label">Try it with sample data:</span>
+            <a class="chip" th:href="@{/sample-customers-15.csv}">📄 15 customers</a>
+            <a class="chip" th:href="@{/sample-customers-50.csv}">📄 50 customers</a>
+        </div>
+    </section>
+
+    <section class="card error" th:if="${error}">
+        <h2>Error</h2>
+        <p th:text="${error}"></p>
+    </section>
+
+    <section class="card" th:if="${alerts}">
+        <h2>Results</h2>
+
+        <div class="notify-toolbar">
+            <label><input type="checkbox" id="filterFlagged"> Show only spike alerts</label>
+            <button type="button" id="selectAllFlagged">Select all flagged</button>
+            <span class="channel-picker">
+                <label><input type="checkbox" id="channelSms" checked> SMS</label>
+                <label><input type="checkbox" id="channelEmail" checked> Email</label>
+            </span>
+            <button type="button" id="sendNotifications">Send notifications</button>
+        </div>
+        <p class="hint" id="notifySummary"></p>
+
+        <div class="alert-list">
+            <div class="alert-item" th:each="a : ${alerts}" th:classappend="${a.spikeDetected} ? 'flagged' : 'normal'"
+                 th:attr="data-customer-id=${a.customerId}, data-name=${a.name}, data-email=${a.email}, data-phone=${a.phone}, data-current-plan=${a.currentPlan}, data-spike-summary=${a.spikeSummary}, data-recommendation=${a.aiAnalysis}">
+                <div class="alert-header">
+                    <label class="alert-select" th:if="${a.spikeDetected}">
+                        <input type="checkbox" class="notify-checkbox">
+                    </label>
+                    <span class="alert-status-icon" aria-hidden="true" th:text="${a.spikeDetected} ? '⚠️' : '✅'"></span>
+                    <span class="alert-name" th:text="${a.name} + ' (' + ${a.customerId} + ')'"></span>
+                    <span class="alert-badge" th:text="${a.spikeDetected} ? 'Spike detected' : 'Normal usage'"></span>
+                </div>
+                <p class="alert-plan">Current plan: <span th:text="${a.currentPlan}"></span></p>
+                <p class="alert-contact" th:if="${a.spikeDetected}">
+                    <span th:text="${a.email} ?: 'no email on file'"></span> &middot;
+                    <span th:text="${a.phone} ?: 'no phone on file'"></span>
+                </p>
+                <p class="alert-spike" th:text="${a.spikeSummary}"></p>
+                <pre class="recommendation" th:if="${a.aiAnalysis}" th:text="${a.aiAnalysis}"></pre>
+                <p class="alert-error" th:if="${a.error}" th:text="${a.error}"></p>
+                <p class="notify-status" th:if="${a.spikeDetected}"></p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+(function () {
+    var form = document.getElementById('uploadForm');
+    var dropzone = document.getElementById('dropzone');
+    var fileInput = document.getElementById('file');
+    var fileNameEl = document.getElementById('dropzoneFileName');
+    var submitBtn = document.getElementById('uploadSubmit');
+    var statusText = document.getElementById('uploadStatusText');
+    var rowCount = null;
+
+    function readSelectedFile() {
+        rowCount = null;
+        var file = fileInput.files[0];
+        fileNameEl.textContent = file ? file.name : 'no file selected';
+        if (!file) { return; }
+        var reader = new FileReader();
+        reader.onload = function () {
+            var lines = String(reader.result).split(/\r?\n/).filter(function (l) { return l.trim().length > 0; });
+            if (lines.length > 0 && lines[0].toLowerCase().startsWith('customerid')) {
+                lines.shift();
+            }
+            rowCount = lines.length;
+        };
+        reader.readAsText(file);
+    }
+
+    fileInput.addEventListener('change', readSelectedFile);
+
+    ['dragenter', 'dragover'].forEach(function (evt) {
+        dropzone.addEventListener(evt, function (e) {
+            e.preventDefault();
+            dropzone.classList.add('is-dragover');
+        });
+    });
+    ['dragleave', 'drop'].forEach(function (evt) {
+        dropzone.addEventListener(evt, function (e) {
+            e.preventDefault();
+            dropzone.classList.remove('is-dragover');
+        });
+    });
+    dropzone.addEventListener('drop', function (e) {
+        var files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files.length > 0) {
+            fileInput.files = files;
+            readSelectedFile();
+        }
+    });
+
+    form.addEventListener('submit', function () {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Analyzing…';
+        statusText.textContent = rowCount
+            ? 'Screening ' + rowCount + ' customer(s) via GenAI — this can take a bit for larger files…'
+            : 'Screening customers via GenAI — this can take a bit for larger files…';
+        form.classList.add('is-submitting');
+    });
+})();
+</script>
+
+<script th:if="${alerts}">
+(function () {
+    var filterCheckbox = document.getElementById('filterFlagged');
+    var selectAllBtn = document.getElementById('selectAllFlagged');
+    var sendBtn = document.getElementById('sendNotifications');
+    var summary = document.getElementById('notifySummary');
+
+    filterCheckbox.addEventListener('change', function () {
+        document.querySelectorAll('.alert-item.normal').forEach(function (el) {
+            el.style.display = filterCheckbox.checked ? 'none' : '';
+        });
+    });
+
+    selectAllBtn.addEventListener('click', function () {
+        document.querySelectorAll('.alert-item.flagged .notify-checkbox').forEach(function (cb) {
+            cb.checked = true;
+        });
+    });
+
+    function describeStatus(status) {
+        if (status === 'sent') return 'sent ✓';
+        if (status === 'no-contact-info') return 'no contact on file';
+        return 'failed ✗';
+    }
+
+    sendBtn.addEventListener('click', function () {
+        var channels = [];
+        if (document.getElementById('channelSms').checked) channels.push('sms');
+        if (document.getElementById('channelEmail').checked) channels.push('email');
+        if (channels.length === 0) {
+            summary.textContent = 'Pick at least one channel.';
+            return;
+        }
+
+        var customers = [];
+        document.querySelectorAll('.alert-item.flagged').forEach(function (item) {
+            var cb = item.querySelector('.notify-checkbox');
+            if (cb && cb.checked) {
+                customers.push({
+                    customerId: item.dataset.customerId,
+                    name: item.dataset.name,
+                    email: item.dataset.email,
+                    phone: item.dataset.phone,
+                    currentPlan: item.dataset.currentPlan,
+                    spikeSummary: item.dataset.spikeSummary,
+                    recommendation: item.dataset.recommendation
+                });
+                var statusEl = item.querySelector('.notify-status');
+                if (statusEl) {
+                    statusEl.textContent = 'Sending...';
+                    statusEl.className = 'notify-status';
+                }
+            }
+        });
+
+        if (customers.length === 0) {
+            summary.textContent = 'Select at least one flagged customer first.';
+            return;
+        }
+
+        sendBtn.disabled = true;
+        summary.textContent = 'Sending ' + customers.length + ' notification(s) via RabbitMQ...';
+
+        fetch('/bill-shock/notify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ channels: channels, customers: customers })
+        })
+            .then(function (res) {
+                if (!res.ok) { throw new Error('Request failed: ' + res.status); }
+                return res.json();
+            })
+            .then(function (results) {
+                var sent = 0, failed = 0;
+                results.forEach(function (r) {
+                    var item = document.querySelector('.alert-item[data-customer-id="' + r.customerId + '"]');
+                    if (!item) { return; }
+                    var statusEl = item.querySelector('.notify-status');
+                    if (!statusEl) { return; }
+                    var parts = [];
+                    if (r.smsStatus) { parts.push('SMS: ' + describeStatus(r.smsStatus)); }
+                    if (r.emailStatus) { parts.push('Email: ' + describeStatus(r.emailStatus)); }
+                    var failedHere = r.smsStatus === 'failed' || r.emailStatus === 'failed';
+                    statusEl.textContent = parts.join(' · ');
+                    statusEl.className = 'notify-status ' + (failedHere ? 'notify-fail' : 'notify-ok');
+                    if (r.smsStatus === 'sent') { sent++; }
+                    if (r.emailStatus === 'sent') { sent++; }
+                    if (r.smsStatus === 'failed') { failed++; }
+                    if (r.emailStatus === 'failed') { failed++; }
+                });
+                summary.textContent = sent + ' message(s) confirmed by RabbitMQ' + (failed ? ', ' + failed + ' failed' : '') + '.';
+            })
+            .catch(function (err) {
+                summary.textContent = 'Error: ' + err.message;
+            })
+            .finally(function () {
+                sendBtn.disabled = false;
+            });
+    });
+})();
+</script>
+</body>
+</html>

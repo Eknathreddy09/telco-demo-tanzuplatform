@@ -1,0 +1,18 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: plan-recommender
+
+genai:
+  api-base: ${GENAI_API_BASE:}
+  api-key: ${GENAI_API_KEY:}
+  model: ${GENAI_MODEL:gpt-4o-mini}
+
+rmq:
+  uri: ${RABBITMQ_URL:}
+
+logging:
+  level:
+    com.tanzu.demo.planrecommender: INFO

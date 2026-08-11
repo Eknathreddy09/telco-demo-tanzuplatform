@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Eknath Demo - Mobile plan recommendation tool</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <div class="brand">
+        <svg class="tanzu-logo" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="16" cy="16" r="16" fill="#ffffff"/>
+            <path d="M16 6 L24 11 V21 L16 26 L8 21 V11 Z" fill="none" stroke="#0091DA" stroke-width="2"/>
+            <circle cx="16" cy="16" r="5" fill="#0091DA"/>
+        </svg>
+        <span class="brand-name">Tanzu</span>
+    </div>
+    <h1>Eknath Demo - Mobile plan recommendation tool</h1>
+    <p class="subtitle">GenAI-powered plan recommendations &mdash; running on Tanzu Platform</p>
+    <nav class="nav"><a th:href="@{/bill-shock}">Proactive bill shock alerts &rarr;</a></nav>
+</header>
+
+<main>
+    <section class="card">
+        <h2>Customer usage profile</h2>
+        <form th:action="@{/recommend}" th:object="${usage}" method="post">
+            <div class="field">
+                <label for="dataGbPerMonth">Data usage (GB/month)</label>
+                <input type="number" step="0.1" id="dataGbPerMonth" th:field="*{dataGbPerMonth}" required>
+            </div>
+            <div class="field">
+                <label for="voiceMinutesPerMonth">Voice usage (minutes/month)</label>
+                <input type="number" id="voiceMinutesPerMonth" th:field="*{voiceMinutesPerMonth}" required>
+            </div>
+            <div class="field">
+                <label for="smsPerMonth">SMS usage (per month)</label>
+                <input type="number" id="smsPerMonth" th:field="*{smsPerMonth}" required>
+            </div>
+            <div class="field checkbox">
+                <input type="checkbox" id="roamingNeeded" th:field="*{roamingNeeded}">
+                <label for="roamingNeeded">Needs international roaming</label>
+            </div>
+            <div class="field">
+                <label for="monthlyBudgetInr">Monthly budget (₹)</label>
+                <input type="number" id="monthlyBudgetInr" th:field="*{monthlyBudgetInr}" required>
+            </div>
+            <div class="field">
+                <label for="currentPlan">Current plan (optional)</label>
+                <input type="text" id="currentPlan" th:field="*{currentPlan}" placeholder="e.g. Value Combo">
+            </div>
+            <div class="field">
+                <label for="preferences">Additional preferences (optional)</label>
+                <textarea id="preferences" th:field="*{preferences}" rows="2" placeholder="e.g. heavy video streamer, travels often, price-sensitive"></textarea>
+            </div>
+            <button type="submit">Get recommendation</button>
+        </form>
+    </section>
+
+    <section class="card" th:if="${recommendation}">
+        <h2>Recommendation</h2>
+        <pre class="recommendation" th:text="${recommendation}"></pre>
+    </section>
+
+    <section class="card error" th:if="${error}">
+        <h2>Error</h2>
+        <p th:text="${error}"></p>
+    </section>
+
+    <section class="card">
+        <h2>Sample plan catalog</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Plan</th><th>Price</th><th>Validity</th><th>Data/day</th><th>Voice</th><th>Roaming</th><th>Perks</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="plan : ${plans}">
+                <td th:text="${plan.name}"></td>
+                <td th:text="'₹' + ${plan.priceInr}"></td>
+                <td th:text="${plan.validityDays} + ' days'"></td>
+                <td th:text="${plan.dataGbPerDay} + ' GB'"></td>
+                <td th:text="${plan.unlimitedVoice} ? 'Unlimited' : 'Limited'"></td>
+                <td th:text="${plan.roamingIncluded} ? 'Yes' : 'No'"></td>
+                <td th:text="${plan.ottPerks}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

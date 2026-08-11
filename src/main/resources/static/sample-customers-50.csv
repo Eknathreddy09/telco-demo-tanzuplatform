@@ -1,0 +1,51 @@
+customerId,name,email,phone,currentPlan,avgDataGbPerMonth,avgVoiceMinutesPerMonth,avgSmsPerMonth,currentMonthDataGb,currentMonthVoiceMinutes,currentMonthSms,roamingNeeded,monthlyBudgetInr
+C-1001,Ashok Joshi,ashok.joshi1@example.com,+919836853671,Everyday Data,8.1,118,50,15.7,228,73,false,450
+C-1002,Preeti Pillai,preeti.pillai2@example.com,+919888974673,Streamer Pro,24.1,453,25,26.5,396,24,true,1000
+C-1003,Vivek Nair,vivek.nair3@example.com,+919880963082,Value Combo,14.9,256,4,27.0,245,5,true,900
+C-1004,Pooja Pillai,pooja.pillai4@example.com,+919872102603,Smart Saver,11.7,160,47,23.6,350,137,false,250
+C-1005,Vikram Rao,vikram.rao5@example.com,+919832976360,Data Max,21.0,264,7,21.4,224,7,false,400
+C-1006,Ravi Joshi,ravi.joshi6@example.com,+919836950169,Smart Saver,19.8,276,18,21.6,233,20,false,250
+C-1007,Ananya Pillai,ananya.pillai7@example.com,+919830191718,Annual Value,5.0,110,11,4.9,234,12,false,800
+C-1008,Kavya Sharma,kavya.sharma8@example.com,+919825732098,Frequent Flyer Roam,6.8,87,34,11.6,84,32,false,700
+C-1009,Preeti Kumar,preeti.kumar9@example.com,+919881721644,Value Combo,6.7,69,25,6.3,66,23,false,1200
+C-1010,Om Verma,om.verma10@example.com,+919824193352,Frequent Flyer Roam,7.7,464,47,6.8,419,50,true,800
+C-1011,Preeti Sharma,preeti.sharma11@example.com,+919819351840,Family Unlimited,27.4,497,22,27.0,559,20,false,700
+C-1012,Juhi Pillai,juhi.pillai12@example.com,+919831396966,Family Unlimited,12.3,397,40,12.5,417,35,false,450
+C-1013,Nisha Rao,nisha.rao13@example.com,+919899531453,Frequent Flyer Roam,21.3,485,14,22.0,522,12,false,450
+C-1014,Juhi Joshi,juhi.joshi14@example.com,+919810485635,Value Combo,15.8,153,2,17.9,175,2,false,800
+C-1015,Sanjay Sharma,sanjay.sharma15@example.com,+919865946941,Data Max,17.5,370,41,19.1,374,37,false,300
+C-1016,Deepak Nair,deepak.nair16@example.com,+919887914865,Smart Saver,28.9,263,21,26.2,231,58,false,400
+C-1017,Ritu Chopra,ritu.chopra17@example.com,+919854165257,Everyday Data,26.5,278,46,25.1,315,40,false,500
+C-1018,Nikhil Kapoor,nikhil.kapoor18@example.com,+919861358985,Everyday Data,25.1,295,38,27.9,285,33,true,450
+C-1019,Nikhil Bose,nikhil.bose19@example.com,+919812068695,Value Combo,10.9,302,6,21.6,305,6,false,700
+C-1020,Ritu Singh,ritu.singh20@example.com,+919828274067,Smart Saver,12.8,74,23,12.7,67,25,true,700
+C-1021,Kavya Reddy,kavya.reddy21@example.com,+919825725933,Data Max,6.4,191,44,6.9,278,42,false,900
+C-1022,Arjun Shah,arjun.shah22@example.com,+919826871161,Everyday Data,5.8,94,4,6.0,81,4,false,1000
+C-1023,Radhika Pillai,radhika.pillai23@example.com,+919831623655,Frequent Flyer Roam,23.5,225,42,21.2,199,90,false,250
+C-1024,Kavya Joshi,kavya.joshi24@example.com,+919823014602,Streamer Pro,17.7,425,40,14.7,462,44,false,800
+C-1025,Rajesh Sharma,rajesh.sharma25@example.com,+919852063346,Smart Saver,18.2,60,21,15.4,48,19,false,500
+C-1026,Vikram Malhotra,vikram.malhotra26@example.com,+919867377600,Value Combo,2.6,133,40,2.9,137,43,false,700
+C-1027,Suresh Pillai,suresh.pillai27@example.com,+919840418450,Everyday Data,21.3,59,50,19.2,55,49,false,450
+C-1028,Amit Bose,amit.bose28@example.com,+919864529955,Smart Saver,7.5,381,18,13.7,388,15,false,400
+C-1029,Simran Verma,simran.verma29@example.com,+919818223738,Family Unlimited,6.7,441,29,12.8,499,33,true,1000
+C-1030,Kavya Patel,kavya.patel30@example.com,+919868339882,Everyday Data,15.1,363,7,13.9,659,6,false,700
+C-1031,Mohit Reddy,mohit.reddy31@example.com,+919833297273,Everyday Data,15.0,177,13,13.3,182,13,false,900
+C-1032,Sneha Gupta,sneha.gupta32@example.com,+919842280023,Streamer Pro,21.1,265,27,17.4,235,29,false,450
+C-1033,Neha Rao,neha.rao33@example.com,+919815132483,Annual Value,3.3,147,5,2.9,164,5,true,900
+C-1034,Meera Reddy,meera.reddy34@example.com,+919858927718,Value Combo,6.0,249,11,5.9,216,9,false,600
+C-1035,Kavya Iyer,kavya.iyer35@example.com,+919891640165,Value Combo,25.3,244,3,28.3,225,5,true,250
+C-1036,Amit Reddy,amit.reddy36@example.com,+919839812328,Frequent Flyer Roam,19.2,439,6,18.3,452,5,false,600
+C-1037,Sameer Menon,sameer.menon37@example.com,+919884940326,Annual Value,23.4,380,18,25.6,354,31,false,450
+C-1038,Suresh Patel,suresh.patel38@example.com,+919893338322,Value Combo,9.2,207,41,8.0,214,40,false,500
+C-1039,Sneha Joshi,sneha.joshi39@example.com,+919826367825,Smart Saver,9.5,441,47,9.5,406,117,false,300
+C-1040,Meera Joshi,meera.joshi40@example.com,+919837972791,Value Combo,18.3,193,31,16.8,195,32,true,300
+C-1041,Simran Iyer,simran.iyer41@example.com,+919865031946,Streamer Pro,13.6,389,44,11.0,328,40,false,1200
+C-1042,Gaurav Verma,gaurav.verma42@example.com,+919834582938,Everyday Data,24.8,403,20,26.0,337,22,false,700
+C-1043,Simran Shah,simran.shah43@example.com,+919820427087,Family Unlimited,28.5,205,18,30.1,218,19,true,1000
+C-1044,Sneha Sharma,sneha.sharma44@example.com,+919873547201,Annual Value,5.2,198,40,5.7,218,39,false,500
+C-1045,Isha Sharma,isha.sharma45@example.com,+919895163623,Everyday Data,14.6,126,14,15.9,190,13,false,450
+C-1046,Harish Menon,harish.menon46@example.com,+919829405584,Smart Saver,11.1,452,48,14.6,396,47,true,450
+C-1047,Arjun Gupta,arjun.gupta47@example.com,+919850093375,Streamer Pro,4.8,424,18,4.1,422,18,true,300
+C-1048,Anjali Rao,anjali.rao48@example.com,+919839261584,Family Unlimited,13.0,308,4,12.9,319,7,true,600
+C-1049,Lakshmi Desai,lakshmi.desai49@example.com,+919841077392,Streamer Pro,24.6,371,35,25.9,422,35,false,900
+C-1050,Tanya Verma,tanya.verma50@example.com,+919812757385,Smart Saver,18.8,226,11,26.0,214,12,false,600
