@@ -1,12 +1,12 @@
 # Telco GenAI Plan Recommender
 
-A small Spring Boot app built to demo Tanzu Platform for Cloud Foundry with a telco customer. It
+A small Spring Boot app built to demo Tanzu Platform with a telco customer. It
 pushes a Java app, binds it to a GenAI service and a RabbitMQ service straight from the
-marketplace, and uses both to power two telecom use cases instead of a "hello world".
+marketplace. 
 
 ## What's in it
 
-**Plan Recommender** (`/`) — enter a customer's usage profile (data, voice, SMS, roaming, budget)
+**Plan Recommender** (`/`) - enter a customer's usage profile (data, voice, SMS, roaming, budget)
 and get a GenAI-recommended plan from a sample catalog, with reasoning and an upsell note an agent
 could use.
 
