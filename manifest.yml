@@ -1,6 +1,6 @@
 ---
 applications:
-  - name: plan-recommender
+  - name: telco-demo-tanzuplatform
     memory: 2G
     disk_quota: 2G
     instances: 1
